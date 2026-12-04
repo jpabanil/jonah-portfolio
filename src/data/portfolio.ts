@@ -40,7 +40,14 @@ export interface Project {
   finished?: boolean
   /** Set to a path such as /images/projects/enrg.webp. TODO values render the gradient placeholder. */
   image: string
+  /** Extra screenshots, shown as thumbnails when the card is expanded. Each opens full size. */
+  gallery?: ProjectShot[]
   links: ProjectLink[]
+}
+
+export interface ProjectShot {
+  src: string
+  caption: string
 }
 
 export interface Portfolio {
@@ -263,6 +270,106 @@ export const portfolio: Portfolio = {
     },
   ],
   projects: [
+    {
+      id: 'rideco',
+      title: 'RIDECO',
+      summary:
+        'Last-mile food delivery with insulated, sensor-tracked vaults, built for a 10-vehicle pilot in Davao City. One Laravel API on MySQL serves the staff Command Hub, a Merchant Portal, and three React Native apps for customers, merchants, and riders.',
+      details: [
+        'Customers sign in with a text-message code, order from an open store, and pay cash on delivery or online with GCash, Maya, a card, online banking, or QR Ph. The order screen shows each step with its time, and a push notice goes out at every step.',
+        'Merchants run a live orders board that rings on a new order. They accept it, set a preparation time, and mark it ready. They also manage the menu, opening hours, temporary closures, and stock, and download weekly statements as PDF or CSV.',
+        'Riders go online and get offers with the store, distance, and any cash to collect. An offer moves to the next rider after 30 seconds. At pickup the rider scans the vault QR code to seal the food, then takes a proof-of-delivery photo. Earnings show pay per delivery and cash still to hand in.',
+        'Each motorcycle has a GPS gateway and temperature tags in its vaults. Traccar decodes the trackers and forwards positions to the API. The Live Map shows every vehicle and vault temperature. Alarms cover heat and humidity breaches, offline devices, and vehicles outside the service area, and staff can send a gateway a status or restart command.',
+        'Money is stored as integer centavos on a double-entry ledger that is never edited, and the trial balance must stay at zero. Settlements for merchants and riders are drafted every Monday, approved, and marked paid with the bank reference. Reports export to CSV or Excel, and an audit log records every change. The API follows one OpenAPI contract and runs on AWS.',
+      ],
+      tags: ['Laravel', 'React', 'React Native', 'MySQL', 'Redis', 'Traccar', 'AWS'],
+      categories: ['web', 'mobile'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/rideco.webp',
+      gallery: [
+        { src: '/images/projects/rideco/hub_vaults.webp', caption: 'Vaults with temperature limits per vehicle' },
+        { src: '/images/projects/rideco/hub.webp', caption: 'Command Hub dashboard' },
+        { src: '/images/projects/rideco/hub_devices.webp', caption: 'GPS gateways and temperature tags' },
+        { src: '/images/projects/rideco/hub_orders.webp', caption: 'Orders' },
+        { src: '/images/projects/rideco/hub_riders.webp', caption: 'Riders' },
+        { src: '/images/projects/rideco/hub_finance.webp', caption: 'Financial dashboard' },
+        { src: '/images/projects/rideco/hub_finance_journal.webp', caption: 'Journal and trial balance' },
+        { src: '/images/projects/rideco/hub_settlements.webp', caption: 'Weekly settlements' },
+        { src: '/images/projects/rideco/hub_settings.webp', caption: 'Pricing, rider pay, dispatch, and geofence settings' },
+        { src: '/images/projects/rideco/merchant_menu.webp', caption: 'Merchant Portal menu editor' },
+        { src: '/images/projects/rideco/merchant_store.webp', caption: 'Merchant store settings' },
+        { src: '/images/projects/rideco/merchant_reports.webp', caption: 'Merchant reports' },
+        { src: '/images/projects/rideco/merchant_settlements.webp', caption: 'Merchant settlement statements' },
+      ],
+      links: [],
+    },
+    {
+      id: 'wny-payroll',
+      title: 'WNY Payroll System',
+      summary:
+        "Payroll and HR for Why Not Yan's, a Philippine restaurant group with several branches. It replaced spreadsheet payroll with one auditable run per cutoff. A Laravel API on MariaDB serves a React and TypeScript web app that installs on phones as a PWA.",
+      details: [
+        'Every peso on a payslip traces back to an approved time record, a rate on file, or a statutory table. HR computes a draft run from approved time, leave, overtime, and expenses. The Owner reviews headcount, gross, deductions, net pay, and a list of changes since the last cutoff, then approves and locks it. A locked run is never edited. Later corrections go through adjustments.',
+        'Release produces web and PDF payslips, a bulk ZIP, emailed payslips with delivery tracking, QR Ph payout codes, a bank file, the payroll register, and a GL journal. SSS, PhilHealth, Pag-IBIG, and withholding tax come from dated tables. Month-end exports cover SSS R-3, PhilHealth RF-1, and Pag-IBIG MRC, and year-end covers BIR 2316, the alphalist, and 13th-month pay.',
+        'Employees clock in from their phone inside a GPS geofence around their branch. The shift planner, biometric log import, and time corrections feed timekeeping. Leave, overtime, schedule changes, cash advances, and expense claims go through approvers in order. An approved cash advance becomes a loan deducted each cutoff.',
+        'The 201 file holds government numbers, rate history, documents, and assets. Recruitment runs from requisition to a public careers page, interviews, and onboarding. Reviews, goals, training, announcements, memos, incident reports, and a help desk are included. AI Reports answers plain-language questions with the same figures as the reports.',
+        'Sign-in supports Touch ID or Face ID passkeys and two-step codes. One sign-in covers several companies, and every sign-in, change, approval, and download is in the audit log. Owner, HR, and Employee guides ship as PDFs and narrated videos.',
+      ],
+      tags: ['Laravel', 'React', 'TypeScript', 'MariaDB', 'PWA'],
+      categories: ['web', 'mobile'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/wny-payroll.webp',
+      gallery: [
+        { src: '/images/projects/wny-payroll/dashboard.webp', caption: 'Owner dashboard' },
+        { src: '/images/projects/wny-payroll/run_detail.webp', caption: 'Approved payroll run and release files' },
+        { src: '/images/projects/wny-payroll/employees.webp', caption: 'Employee masterlist' },
+        { src: '/images/projects/wny-payroll/approvals.webp', caption: 'Approvals inbox' },
+        { src: '/images/projects/wny-payroll/statutory.webp', caption: 'Contribution and withholding tables' },
+        { src: '/images/projects/wny-payroll/performance.webp', caption: 'Attendance performance' },
+        { src: '/images/projects/wny-payroll/recruitment.webp', caption: 'Recruitment pipeline' },
+        { src: '/images/projects/wny-payroll/emp_dashboard.webp', caption: 'Employee home' },
+        { src: '/images/projects/wny-payroll/emp_my-time.webp', caption: 'Geofenced clock-in and schedule' },
+        { src: '/images/projects/wny-payroll/emp_me.webp', caption: 'Employee payslips' },
+      ],
+      links: [{ label: 'payroll.wnywhynotyans.com', href: 'https://payroll.wnywhynotyans.com' }],
+    },
+    {
+      id: 'wny-pos',
+      title: 'WNY POS System',
+      summary:
+        "Point of sale and commerce back office for Why Not Yan's. Counter sales, orders, inventory, customers, and finance share one workspace. A Laravel API and a React and TypeScript web app use the same MySQL database as WNY Payroll System, so staff sign in with their payroll account.",
+      details: [
+        'Companies, users, branches, and employees are kept once, in payroll. Each company has branches with stores and warehouses, and staff see only their assigned locations. Commissions and staff purchases charged to salary go back to payroll through its API. Transfers between companies are recorded as a linked sale and purchase.',
+        'The terminal opens a shift with a float, sells by search, barcode, or category, and keeps held carts. Payment takes cash, card, bank transfer, QR Ph, GCash, or Maya, with split payments and sales on credit. It keeps selling offline and syncs when the connection returns. Returns and shift close-outs are on the same screen.',
+        'The order hub covers POS and online orders: a status workflow with stock reservation, a timeline, bulk actions, split and merge, returns, draft orders, and Excel import and export. Marketplace orders get pick lists and airway bills. The CRM holds profiles, group pricing, dynamic segments, and duplicate merge.',
+        'Inventory tracks stock per warehouse with stock cards, transfers, stocktakes, lots, purchase orders, and suppliers. Finance has a cash book, receivables, payables, payment reconciliation, and e-invoices. Each store has a dashboard compared with the previous period, and reports cover sales by store, staff, channel, product, and category.',
+        'The interface uses a frosted-glass design in light and dark themes, with a lighter performance mode. Staff can sign in with a passkey or an authenticator code. New orders and stock alerts arrive in real time through Laravel Reverb.',
+      ],
+      tags: ['Laravel', 'React', 'TypeScript', 'MySQL', 'Tailwind CSS'],
+      categories: ['web'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/wny-pos.webp',
+      gallery: [
+        { src: '/images/projects/wny-pos/terminal.webp', caption: 'POS terminal' },
+        { src: '/images/projects/wny-pos/payment.webp', caption: 'Payment methods' },
+        { src: '/images/projects/wny-pos/overview.webp', caption: 'Store overview' },
+        { src: '/images/projects/wny-pos/stores.webp', caption: 'Stores across companies' },
+        { src: '/images/projects/wny-pos/orders.webp', caption: 'Order hub' },
+        { src: '/images/projects/wny-pos/order_detail.webp', caption: 'Order detail' },
+        { src: '/images/projects/wny-pos/products.webp', caption: 'Products and combos' },
+        { src: '/images/projects/wny-pos/inventory.webp', caption: 'Multi-warehouse inventory' },
+        { src: '/images/projects/wny-pos/customers.webp', caption: 'Customers' },
+        { src: '/images/projects/wny-pos/finance.webp', caption: 'Cash book' },
+        { src: '/images/projects/wny-pos/analytics.webp', caption: 'Reports' },
+      ],
+      links: [],
+    },
     {
       id: 'elite-erp',
       title: 'Elite ERP',

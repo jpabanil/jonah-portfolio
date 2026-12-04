@@ -2,11 +2,14 @@ import {
   Bike,
   Building,
   CalendarClock,
+  ChevronLeft,
+  ChevronRight,
   Droplets,
   ExternalLink,
   GraduationCap,
   HeartPulse,
   IdCard,
+  Images,
   Landmark,
   Languages,
   Layers,
@@ -15,15 +18,19 @@ import {
   ScanFace,
   Shield,
   ShoppingBag,
+  ShoppingCart,
   Smartphone,
   Store,
   Stethoscope,
   Terminal,
+  Truck,
+  Wallet,
   Workflow,
+  X,
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
-import { portfolio, type Project, type ProjectCategory } from '../data/portfolio.ts'
+import { useEffect, useState } from 'react'
+import { portfolio, type Project, type ProjectCategory, type ProjectShot } from '../data/portfolio.ts'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.ts'
 import { cn, isTodo, mediaSrc } from '../lib/utils.ts'
 import { Button } from './ui/Button.tsx'
@@ -216,6 +223,18 @@ const visuals: Record<string, { icon: typeof Layers; wash: string }> = {
     icon: Store,
     wash: 'radial-gradient(circle at 78% 18%, rgba(1,138,103,0.5), transparent 48%), linear-gradient(160deg, #052e16, #111827)',
   },
+  rideco: {
+    icon: Truck,
+    wash: 'radial-gradient(circle at 22% 20%, rgba(52,211,153,0.5), transparent 48%), linear-gradient(160deg, #052e16, #111827)',
+  },
+  'wny-payroll': {
+    icon: Wallet,
+    wash: 'radial-gradient(circle at 78% 20%, rgba(212,175,55,0.42), transparent 48%), linear-gradient(160deg, #1c1917, #111827)',
+  },
+  'wny-pos': {
+    icon: ShoppingCart,
+    wash: 'radial-gradient(circle at 24% 24%, rgba(129,140,248,0.5), transparent 48%), linear-gradient(160deg, #172554, #111827)',
+  },
   'loan-monitoring-system': {
     icon: Landmark,
     wash: 'radial-gradient(circle at 22% 24%, rgba(52,211,153,0.45), transparent 48%), linear-gradient(160deg, #052e16, #111827)',
@@ -252,10 +271,158 @@ function ProjectMedia({ project }: { project: Project }) {
   )
 }
 
+function ProjectGallery({
+  project,
+  expanded,
+  onOpen,
+}: {
+  project: Project
+  expanded: boolean
+  onOpen: (index: number) => void
+}) {
+  const shots = project.gallery ?? []
+  if (shots.length === 0) return null
+
+  if (!expanded) {
+    return (
+      <button
+        type="button"
+        className="relative z-20 mt-4 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent-text"
+        aria-label={`View ${shots.length} screenshots of ${project.title}`}
+        onClick={() => onOpen(0)}
+      >
+        <Images className="size-4" aria-hidden="true" />
+        {shots.length} screenshots
+      </button>
+    )
+  }
+
+  return (
+    <ul className="relative z-20 mt-4 grid grid-cols-3 gap-2" aria-label={`${project.title} screenshots`}>
+      {shots.map((shot, index) => (
+        <li key={shot.src}>
+          <button
+            type="button"
+            className="block w-full cursor-pointer overflow-hidden rounded-md border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            aria-label={`Open screenshot: ${shot.caption}`}
+            onClick={() => onOpen(index)}
+          >
+            <img
+              src={shot.src}
+              alt={shot.caption}
+              width={1440}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Lightbox({
+  title,
+  shots,
+  index,
+  onIndex,
+  onClose,
+}: {
+  title: string
+  shots: ProjectShot[]
+  index: number
+  onIndex: (index: number) => void
+  onClose: () => void
+}) {
+  const shot = shots[index]
+  const count = shots.length
+  const step = (delta: number) => onIndex((index + delta + count) % count)
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key === 'ArrowRight') onIndex((index + 1) % count)
+      if (event.key === 'ArrowLeft') onIndex((index - 1 + count) % count)
+    }
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = overflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [index, count, onClose, onIndex])
+
+  if (!shot) return null
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} screenshots`}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 sm:p-8"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        autoFocus
+        className="absolute top-4 right-4 cursor-pointer rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+        aria-label="Close screenshots"
+        onClick={onClose}
+      >
+        <X className="size-5" aria-hidden="true" />
+      </button>
+      <figure className="flex max-h-full w-full max-w-6xl flex-col items-center" onClick={(event) => event.stopPropagation()}>
+        <img
+          src={shot.src}
+          alt={shot.caption}
+          className="max-h-[78vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+        />
+        <figcaption className="mt-4 text-center text-sm text-white/85">
+          <span className="font-semibold text-white">{title}</span> · {shot.caption}
+          <span className="ml-2 text-white/60">
+            {index + 1} / {count}
+          </span>
+        </figcaption>
+      </figure>
+      {count > 1 ? (
+        <>
+          <button
+            type="button"
+            className="absolute top-1/2 left-2 -translate-y-1/2 cursor-pointer rounded-full bg-white/10 p-2 text-white hover:bg-white/20 sm:left-4"
+            aria-label="Previous screenshot"
+            onClick={(event) => {
+              event.stopPropagation()
+              step(-1)
+            }}
+          >
+            <ChevronLeft className="size-6" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-full bg-white/10 p-2 text-white hover:bg-white/20 sm:right-4"
+            aria-label="Next screenshot"
+            onClick={(event) => {
+              event.stopPropagation()
+              step(1)
+            }}
+          >
+            <ChevronRight className="size-6" aria-hidden="true" />
+          </button>
+        </>
+      ) : null}
+    </div>
+  )
+}
+
 export function Projects() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const [viewer, setViewer] = useState<{ id: string; index: number } | null>(null)
+  const viewed = viewer ? portfolio.projects.find((project) => project.id === viewer.id) : undefined
   const reduced = usePrefersReducedMotion()
   const matched = portfolio.projects.filter((project) =>
     filter === 'all' ? true : project.categories.includes(filter as ProjectCategory),
@@ -346,6 +513,11 @@ export function Projects() {
                           setExpanded((current) => ({ ...current, [project.id]: !current[project.id] }))
                         }
                       />
+                      <ProjectGallery
+                        project={project}
+                        expanded={expanded[project.id] === true}
+                        onOpen={(shotIndex) => setViewer({ id: project.id, index: shotIndex })}
+                      />
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                           <li key={tag}>
@@ -424,6 +596,15 @@ export function Projects() {
             {open ? 'Show fewer projects' : 'Show more projects'}
           </Button>
         </div>
+      ) : null}
+      {viewer && viewed?.gallery ? (
+        <Lightbox
+          title={viewed.title}
+          shots={viewed.gallery}
+          index={viewer.index}
+          onIndex={(index) => setViewer({ id: viewer.id, index })}
+          onClose={() => setViewer(null)}
+        />
       ) : null}
     </Section>
   )
