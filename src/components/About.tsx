@@ -77,7 +77,7 @@ export function About() {
               </p>
             ) : null}
 
-            <Button href={portfolio.resumeUrl} download="resume.pdf" className="mt-5 w-full">
+            <Button href={portfolio.resumeUrl} target="_blank" rel="noopener noreferrer" className="mt-5 w-full">
               <Download className="size-4" aria-hidden="true" />
               Download resume
             </Button>

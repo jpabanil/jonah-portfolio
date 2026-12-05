@@ -33,7 +33,7 @@ export function Hero() {
             <Button href="#contact" variant="secondary" className="w-full sm:w-auto">
               Contact me
             </Button>
-            <Button href={portfolio.resumeUrl} variant="ghost" download="resume.pdf" className="w-full sm:w-auto">
+            <Button href={portfolio.resumeUrl} variant="ghost" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Download className="size-4" aria-hidden="true" />
               Download resume
             </Button>
