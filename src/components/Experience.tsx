@@ -27,7 +27,14 @@ export function Experience() {
               <>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="text-xl font-semibold text-text">{job.company}</h3>
-                  {isTodo(job.dates) ? <TodoChip>{job.dates}</TodoChip> : <p className="text-sm text-muted">{job.dates}</p>}
+                  <div className="flex items-center gap-2">
+                    {job.status ? (
+                      <span className="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted">
+                        {job.status}
+                      </span>
+                    ) : null}
+                    {isTodo(job.dates) ? <TodoChip>{job.dates}</TodoChip> : <p className="text-sm text-muted">{job.dates}</p>}
+                  </div>
                 </div>
                 <p className="mt-1 text-text">{isTodo(job.role) ? <TodoChip>{job.role}</TodoChip> : job.role}</p>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-accent">

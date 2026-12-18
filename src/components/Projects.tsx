@@ -1,5 +1,4 @@
 import {
-  Bike,
   Building,
   CalendarClock,
   ChevronLeft,
@@ -24,7 +23,6 @@ import {
   Stethoscope,
   Terminal,
   Truck,
-  Wallet,
   Workflow,
   X,
 } from 'lucide-react'
@@ -207,10 +205,6 @@ const visuals: Record<string, { icon: typeof Layers; wash: string }> = {
     icon: Stethoscope,
     wash: 'radial-gradient(circle at 24% 24%, rgba(244,114,182,0.4), transparent 48%), linear-gradient(160deg, #1f1320, #132033)',
   },
-  'delivery-food-ride': {
-    icon: Bike,
-    wash: 'radial-gradient(circle at 78% 22%, rgba(251,191,36,0.42), transparent 48%), linear-gradient(160deg, #1c1917, #134e4a)',
-  },
   hris: {
     icon: IdCard,
     wash: 'radial-gradient(circle at 22% 20%, rgba(129,140,248,0.48), transparent 48%), linear-gradient(160deg, #172554, #111827)',
@@ -226,10 +220,6 @@ const visuals: Record<string, { icon: typeof Layers; wash: string }> = {
   rideco: {
     icon: Truck,
     wash: 'radial-gradient(circle at 22% 20%, rgba(52,211,153,0.5), transparent 48%), linear-gradient(160deg, #052e16, #111827)',
-  },
-  'wny-payroll': {
-    icon: Wallet,
-    wash: 'radial-gradient(circle at 78% 20%, rgba(212,175,55,0.42), transparent 48%), linear-gradient(160deg, #1c1917, #111827)',
   },
   'wny-pos': {
     icon: ShoppingCart,

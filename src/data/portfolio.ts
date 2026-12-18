@@ -13,6 +13,8 @@ export interface ExperienceItem {
   company: string
   role: string
   dates: string
+  /** Shows a badge beside the dates, e.g. Inactive or Maintenance. */
+  status?: 'Inactive' | 'Maintenance'
   bullets: string[]
 }
 
@@ -174,9 +176,10 @@ export const portfolio: Portfolio = {
   ],
   experience: [
     {
-      company: 'Elite ERP',
+      company: 'GTI',
       role: 'Full-Stack & Mobile Developer',
       dates: 'Oct 2026 – Present',
+      status: 'Maintenance',
       bullets: [
         'Building the Elite Ace Trading business system: Laravel web desks and a Flutter app.',
       ],
@@ -185,12 +188,14 @@ export const portfolio: Portfolio = {
       company: 'Josh Bauer Team',
       role: 'Mobile/Web Developer',
       dates: 'Jan 2026 – Present',
+      status: 'Inactive',
       bullets: ['Created the Josh Bauer iOS app.', 'Created websites for clients.'],
     },
     {
       company: 'ENRG Inc.',
       role: 'Full-Stack & Mobile Developer (consulting)',
       dates: 'Jan 2026 – Present',
+      status: 'Maintenance',
       bullets: [
         "Migrated and modernized ENRG's systems: Laravel + Livewire web app, plus a Laravel + Next.js version.",
         'Built and maintain the ENRG Flutter app; handle build automation and distribution (Firebase, Play Store, App Store).',
@@ -270,6 +275,94 @@ export const portfolio: Portfolio = {
     },
   ],
   projects: [
+    {
+      id: 'beeanca',
+      title: 'Beeanca',
+      summary:
+        'A services marketplace that connects customers with approved local providers, starting with a pilot in Madrid. Customers find a provider by service, location, and language, book an open slot, and pay up front. A Laravel API on MySQL serves a React admin panel and a React Native app for iOS, Android, and the web.',
+      details: [
+        'Services are organised as category, subcategory, and service, and providers can submit an "Other" service for review. Availability drives automatic booking confirmation with double-booking protection.',
+        'Payment is taken in full at booking through Stripe Connect. Beeanca keeps 15%, and the provider is paid once the customer confirms the job or 24 hours after completion. Cancellation refunds follow fixed rules, and a reported problem pauses the payout for admin review.',
+        'Admins approve providers, review problem reports, and moderate verified reviews. Customers sign in with Google or Apple, and push and email notifications cover every booking step.',
+      ],
+      tags: ['Laravel', 'React', 'React Native', 'Expo', 'TypeScript', 'MySQL', 'Stripe Connect'],
+      categories: ['web', 'mobile'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/beeanca.webp',
+      links: [{ label: 'getbeeanca.com', href: 'https://getbeeanca.com' }],
+    },
+    {
+      id: 'pancake-bot',
+      title: 'Pancake Bot',
+      summary:
+        'A chatbot and marketing-automation platform for Messenger pages. Businesses build reply flows visually, capture subscribers, and send broadcasts. Laravel with React and Inertia on MySQL, with Redis, Horizon, and Reverb for queues and real-time updates.',
+      details: [
+        'The flow editor is a canvas of Message, Condition, Action, and Smart Delay steps, with platform message limits enforced and a preview phone that runs the flow before it is published.',
+        'Automation covers the main menu, ice breakers, welcome message, default reply, ordered keywords, sequences, and comment auto-replies. Live Chat lets an agent take over a conversation and hand it back to the bot.',
+        'Broadcasts target subscribers by tag with exclusions, a recipient limit, scheduling, and throttling. The home dashboard shows subscriber growth, flows sent, and breakdowns by gender, source, and tag.',
+      ],
+      tags: ['Laravel', 'React', 'Inertia', 'TypeScript', 'MySQL', 'Redis', 'Tailwind CSS'],
+      categories: ['web', 'automation'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/pancake-bot.webp',
+      links: [],
+    },
+    {
+      id: 'pancake-crm',
+      title: 'Pancake CRM',
+      summary:
+        'A multi-workspace CRM for service businesses. Leads come in from chat, ad lead forms, landing pages, and web forms, and move through to contacts, deals, orders, and payments. Laravel with React and Inertia on MySQL, with Redis, Horizon, and Reverb.',
+      details: [
+        'Leads run on a pipeline or a table: drag between statuses, convert with contact matching, flag duplicates and merge them, or move a lead to the unqualified zone with a reason.',
+        'Contacts have a full record page with activities, deals, orders, notes, calls, history, and debts. Deals carry product lines and expected revenue and turn into orders with eight statuses and printable receipts.',
+        'A calendar handles appointments with check-in and checkout, and a public booking page feeds it. Tickets, tasks with call reminders, customer ratings, automations, permissions, and reports round it out.',
+      ],
+      tags: ['Laravel', 'React', 'Inertia', 'TypeScript', 'MySQL', 'Redis', 'Tailwind CSS'],
+      categories: ['web'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/pancake-crm.webp',
+      links: [],
+    },
+    {
+      id: 'pancake-web',
+      title: 'Pancake Web',
+      summary:
+        'A landing page and storefront builder. Owners pick a template, edit it on a drag-and-drop canvas, and publish it to their own domain, and form submissions become orders. Laravel with React and Inertia on MySQL, styled with Tailwind CSS.',
+      details: [
+        'The builder has an Add panel, drag and resize on the canvas, a quick toolbar, and a properties panel for design, events, and tracking, with undo and redo, auto-save, version history, and desktop and mobile views.',
+        'The landing dashboard lists every page with traffic, orders, and conversion rate, plus tags, bulk actions, orders, integrations, domains, and organization switching. Published pages are responsive and report their own statistics.',
+      ],
+      tags: ['Laravel', 'React', 'Inertia', 'TypeScript', 'MySQL', 'Tailwind CSS'],
+      categories: ['web'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/pancake-web.webp',
+      links: [],
+    },
+    {
+      id: 'pancake-pos',
+      title: 'Pancake POS',
+      summary:
+        'Multi-channel point of sale: counter sales, the shop’s own website, and marketplace orders share one stock count and one cash book. A Laravel API on MySQL serves a React and TypeScript back office, the POS counter, an online shop, and a staff app.',
+      details: [
+        'The counter opens a shift with a float, sells from a product grid with held carts and discounts, and takes cash, GCash, or card. Online and marketplace orders move through confirmed, packing, shipped, and delivered.',
+        'The back office shows revenue and orders by channel, a live order feed, products, warehouse stock, customers, finance, and analytics. Staff clock in, pick and pack orders, and correct stock counts from their phone.',
+      ],
+      tags: ['Laravel', 'React', 'TypeScript', 'MySQL', 'Tailwind CSS'],
+      categories: ['web', 'mobile'],
+      featured: false,
+      inProgress: false,
+      finished: true,
+      image: '/images/projects/pancake-pos.webp',
+      links: [],
+    },
     {
       id: 'bookease',
       title: 'BookEase',
@@ -379,44 +472,12 @@ export const portfolio: Portfolio = {
       links: [],
     },
     {
-      id: 'wny-payroll',
-      title: 'WNY Payroll System',
-      summary:
-        "Payroll and HR for Why Not Yan's, a Philippine restaurant group with several branches. It replaced spreadsheet payroll with one auditable run per cutoff. A Laravel API on MariaDB serves a React and TypeScript web app that installs on phones as a PWA.",
-      details: [
-        'Every peso on a payslip traces back to an approved time record, a rate on file, or a statutory table. HR computes a draft run from approved time, leave, overtime, and expenses. The Owner reviews headcount, gross, deductions, net pay, and a list of changes since the last cutoff, then approves and locks it. A locked run is never edited. Later corrections go through adjustments.',
-        'Release produces web and PDF payslips, a bulk ZIP, emailed payslips with delivery tracking, QR Ph payout codes, a bank file, the payroll register, and a GL journal. SSS, PhilHealth, Pag-IBIG, and withholding tax come from dated tables. Month-end exports cover SSS R-3, PhilHealth RF-1, and Pag-IBIG MRC, and year-end covers BIR 2316, the alphalist, and 13th-month pay.',
-        'Employees clock in from their phone inside a GPS geofence around their branch. The shift planner, biometric log import, and time corrections feed timekeeping. Leave, overtime, schedule changes, cash advances, and expense claims go through approvers in order. An approved cash advance becomes a loan deducted each cutoff.',
-        'The 201 file holds government numbers, rate history, documents, and assets. Recruitment runs from requisition to a public careers page, interviews, and onboarding. Reviews, goals, training, announcements, memos, incident reports, and a help desk are included. AI Reports answers plain-language questions with the same figures as the reports.',
-        'Sign-in supports Touch ID or Face ID passkeys and two-step codes. One sign-in covers several companies, and every sign-in, change, approval, and download is in the audit log. Owner, HR, and Employee guides ship as PDFs and narrated videos.',
-      ],
-      tags: ['Laravel', 'React', 'TypeScript', 'MariaDB', 'PWA'],
-      categories: ['web', 'mobile'],
-      featured: false,
-      inProgress: false,
-      finished: true,
-      image: '/images/projects/wny-payroll.webp',
-      gallery: [
-        { src: '/images/projects/wny-payroll/dashboard.webp', caption: 'Owner dashboard' },
-        { src: '/images/projects/wny-payroll/run_detail.webp', caption: 'Approved payroll run and release files' },
-        { src: '/images/projects/wny-payroll/employees.webp', caption: 'Employee masterlist' },
-        { src: '/images/projects/wny-payroll/approvals.webp', caption: 'Approvals inbox' },
-        { src: '/images/projects/wny-payroll/statutory.webp', caption: 'Contribution and withholding tables' },
-        { src: '/images/projects/wny-payroll/performance.webp', caption: 'Attendance performance' },
-        { src: '/images/projects/wny-payroll/recruitment.webp', caption: 'Recruitment pipeline' },
-        { src: '/images/projects/wny-payroll/emp_dashboard.webp', caption: 'Employee home' },
-        { src: '/images/projects/wny-payroll/emp_my-time.webp', caption: 'Geofenced clock-in and schedule' },
-        { src: '/images/projects/wny-payroll/emp_me.webp', caption: 'Employee payslips' },
-      ],
-      links: [{ label: 'payroll.wnywhynotyans.com', href: 'https://payroll.wnywhynotyans.com' }],
-    },
-    {
       id: 'wny-pos',
       title: 'WNY POS System',
       summary:
-        "Point of sale and commerce back office for Why Not Yan's. Counter sales, orders, inventory, customers, and finance share one workspace. A Laravel API and a React and TypeScript web app use the same MySQL database as WNY Payroll System, so staff sign in with their payroll account.",
+        "Point of sale and commerce back office for Why Not Yan's. Counter sales, orders, inventory, customers, and finance share one workspace. A Laravel API and a React and TypeScript web app run on their own MySQL database, and one sign-in covers several companies.",
       details: [
-        'Companies, users, branches, and employees are kept once, in payroll. Each company has branches with stores and warehouses, and staff see only their assigned locations. Commissions and staff purchases charged to salary go back to payroll through its API. Transfers between companies are recorded as a linked sale and purchase.',
+        'The POS manages companies, user accounts, branches, employees, and clock-ins itself. Each company has branches with stores and warehouses, and staff see only their assigned locations. Commissions are approved and marked paid, and staff purchases charged to salary stay open until a manager settles them. Transfers between companies are recorded as a linked sale and purchase.',
         'The terminal opens a shift with a float, sells by search, barcode, or category, and keeps held carts. Payment takes cash, card, bank transfer, QR Ph, GCash, or Maya, with split payments and sales on credit. It keeps selling offline and syncs when the connection returns. Returns and shift close-outs are on the same screen.',
         'The order hub covers POS and online orders: a status workflow with stock reservation, a timeline, bulk actions, split and merge, returns, draft orders, and Excel import and export. Marketplace orders get pick lists and airway bills. The CRM holds profiles, group pricing, dynamic segments, and duplicate merge.',
         'Inventory tracks stock per warehouse with stock cards, transfers, stocktakes, lots, purchase orders, and suppliers. Finance has a cash book, receivables, payables, payment reconciliation, and e-invoices. Each store has a dashboard compared with the previous period, and reports cover sales by store, staff, channel, product, and category.',
@@ -444,39 +505,8 @@ export const portfolio: Portfolio = {
       links: [],
     },
     {
-      id: 'wny-erp',
-      title: 'WNY ERP',
-      summary:
-        "Finance and the CEO dashboard for Why Not Yan's, built over WNY Payroll System and WNY POS. All three share one MySQL database and one sign-in. A Laravel API and a React and TypeScript web app show capital invested, capital actually recovered, sales, profit, inventory, and cash, and every peso traces back to a posted journal entry.",
-      details: [
-        'The dashboard keeps one rule: inventory value and accounting profit never count as recovered capital. Capital invested, returned, and remaining sit next to the recovery rate. Sales are broken down by channel and salesperson, profit by gross and operating, and cash on hand, in banks, and in e-wallets is shown apart from accounting profit.',
-        'One posting service is the only way to write the ledger, and database triggers keep every entry balanced and refuse postings into a locked month. POS checkouts, returns, and stock receipts post automatically. Locking an approved payroll run posts salary expense by department and branch, and Finance records the net pay payout and the SSS, PhilHealth, Pag-IBIG, and BIR remittances.',
-        'Finance staff run cash and bank accounts with transfers and reconciliation, expenses with receipts, approvals, and monthly budgets, customer collections and supplier payments, and owner capital. Each business unit has its own chart of accounts, journal numbering, and fiscal periods. Opening balances are uploaded from a template, checked row by row, and committed by the CEO in one entry.',
-        'Alerts are checked every hour and emailed for budget overruns, sales below target, low stock, overdue receivables, low capital recovery, and unusual entries. The CEO sets the rules and targets per business unit. Nineteen reports export to Excel and PDF.',
-        'The CEO and Finance roles sign in with an authenticator code. Posted records are never deleted: mistakes are corrected with reversing entries. The audit trail lists the Payroll, POS, Finance, and CEO logs together, and the CEO log is hash-chained so tampering shows.',
-      ],
-      tags: ['Laravel', 'React', 'TypeScript', 'MySQL', 'Tailwind CSS'],
-      categories: ['web'],
-      featured: false,
-      inProgress: false,
-      finished: true,
-      image: '/images/projects/wny-erp.webp',
-      gallery: [
-        { src: '/images/projects/wny-erp/dashboard.webp', caption: 'CEO dashboard with open alerts' },
-        { src: '/images/projects/wny-erp/dashboard_figures.webp', caption: 'Capital, sales, and profit summaries' },
-        { src: '/images/projects/wny-erp/alerts.webp', caption: 'Alerts' },
-        { src: '/images/projects/wny-erp/journal.webp', caption: 'Journal' },
-        { src: '/images/projects/wny-erp/cash.webp', caption: 'Cash and bank accounts' },
-        { src: '/images/projects/wny-erp/capital.webp', caption: 'Capital recovery' },
-        { src: '/images/projects/wny-erp/reports.webp', caption: 'Excel and PDF reports' },
-        { src: '/images/projects/wny-erp/settings_chart.webp', caption: 'Chart of accounts per business unit' },
-        { src: '/images/projects/wny-erp/audit.webp', caption: 'Audit trail across Payroll, POS, Finance, and CEO' },
-      ],
-      links: [],
-    },
-    {
       id: 'elite-erp',
-      title: 'Elite ERP',
+      title: 'GTI',
       summary:
         'Business system for Elite Ace Trading. One Laravel API and one MySQL database serve the web desks and a Flutter app for Android and iOS. This phase covers CRM, sales, inventory, requisitions, people and payroll, projects, and chat. The finance ledger follows.',
       details: [
@@ -753,7 +783,18 @@ export const portfolio: Portfolio = {
       featured: false,
       inProgress: false,
       finished: true,
-      image: 'TODO: /images/projects/school.webp',
+      image: '/images/projects/school.webp',
+      gallery: [
+        { src: '/images/projects/school/admin.webp', caption: 'Admin dashboard' },
+        { src: '/images/projects/school/students.webp', caption: 'Student list with attendance and balance' },
+        { src: '/images/projects/school/timetable.webp', caption: 'Class timetables with clash check' },
+        { src: '/images/projects/school/fees.webp', caption: 'Fee balances and fee plan' },
+        { src: '/images/projects/school/reportcards.webp', caption: 'Registrar releasing Q2 report cards' },
+        { src: '/images/projects/school/attendance.webp', caption: 'Teacher app attendance' },
+        { src: '/images/projects/school/grades.webp', caption: 'Teacher app grades' },
+        { src: '/images/projects/school/parent.webp', caption: 'Parent app home' },
+        { src: '/images/projects/school/parent_pay.webp', caption: 'Parent app amount due' },
+      ],
       links: [],
     },
     {
@@ -773,24 +814,6 @@ export const portfolio: Portfolio = {
       inProgress: false,
       finished: true,
       image: 'TODO: /images/projects/clinic.webp',
-      links: [],
-    },
-    {
-      id: 'delivery-food-ride',
-      title: 'Delivery, Food & Ride',
-      summary:
-        'On-demand app for motorcycle rides, parcels, restaurant food, and pabili (buy it for me). Customers and drivers use Flutter. Merchants and operators share one React portal on MongoDB, Express, and Node.js, with live dispatch and tracking.',
-      details: [
-        'A ride is one passenger on a motorcycle. A parcel is a pickup and drop-off, with optional cash collection. Food is one merchant per order, with options, a minimum, and a delivery radius. For pabili, the driver buys the shopping list and the customer pays the item cost plus fees in cash on arrival.',
-        'Sign-in is a phone number and a one-time code, with consent for the Data Privacy Act and account deletion in the app. Dispatch offers the job to the nearest online driver, then the next driver after a timeout. A food order also waits for the merchant and uses a pickup code.',
-        'The customer follows the trip live, can share a read-only link, and sees the driver name, photo, and plate. An SOS button alerts the admin map. Fares combine base, distance, waiting, night, and surge, and amounts are stored as centavos. Cash and a driver wallet settle the job on a ledger that only appends rows.',
-        'Admins approve drivers and merchants, set fare rules, service areas, and banned items, and handle payouts and reports. Merchants run the menu and incoming orders. Maps use Google Maps. Live updates use Socket.IO. GCash and Maya can be added later through a payment gateway.',
-      ],
-      tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Flutter'],
-      categories: ['web', 'mobile'],
-      featured: false,
-      inProgress: true,
-      image: 'TODO: /images/projects/delivery-food-ride.webp',
       links: [],
     },
     {
